@@ -1,0 +1,4 @@
+This independent, read-only adapter includes alpasim.desc, a serialized protobuf descriptor generated from NVlabs/alpasim, snapshot 8f5b8941db56cf3aaaa6bfdb5f5a565ed35fc90d, src/grpc/alpasim_grpc/v0.
+Copyright (c) 2025-2026 NVIDIA Corporation. Licensed under Apache-2.0. See ALPASIM_LICENSE.txt.
+The examples derived from the upstream integration log are local analytical outputs. The full recording is not distributed.
+Source package runtime_integrity provided by the user (archive revision 0bf7f02f1b16916366ffabff7b77fcf18c02e62c). Its original license is preserved at repository root.

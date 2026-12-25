@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runtime-integrity-alpasim"
+version = "0.1.0a1"
+requires-python = ">=3.10"
+description = "Read-only ASL boundary audit and two-rollout comparison"
+readme = "README.md"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.11,<2", "protobuf>=5.29,<8", "PyYAML>=6,<7"]
+
+[project.scripts]
+ri-alpasim = "ri_alpasim.__main__:main"
+
+[tool.setuptools]
+packages = ["ri_alpasim"]
+license-files = ["ALPASIM_LICENSE.txt", "NOTICE"]
+
+[tool.setuptools.package-data]
+ri_alpasim = ["alpasim.desc","report.tpl"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/*.py" = ["E402"]
