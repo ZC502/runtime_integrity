@@ -1,0 +1,14 @@
+{
+  "schema": "ri.alpasim/1.0",
+  "mode": "audit",
+  "radius": 2,
+  "windows": [],
+  "indexing": "decision is 1-based, record index and waypoint are 0-based, byte offsets include the length header",
+  "scope": "Derived excerpts and ASL pointers. Not a self-contained simulator replay.",
+  "sources": {
+    "A": {
+      "file": "rollout.asl",
+      "sha256": "237d6b55f4da5b0610f1b8b1e940f52d9efdc9e39c8ca2b35c5b5285ebefdc1f"
+    }
+  }
+}
