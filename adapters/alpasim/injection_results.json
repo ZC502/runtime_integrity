@@ -1,0 +1,207 @@
+{
+  "source_sha256": "237d6b55f4da5b0610f1b8b1e940f52d9efdc9e39c8ca2b35c5b5285ebefdc1f",
+  "scope": "one recorded trace with controlled mutations, not independent simulations",
+  "cases": [
+    {
+      "case": "A/A independent read",
+      "expected": null,
+      "first": null,
+      "changed_steps": 0,
+      "audit": "PASS",
+      "unobserved": []
+    },
+    {
+      "case": "missing_frame",
+      "expected": "camera_time",
+      "first": {
+        "index": 26,
+        "elapsed_us": 3000000,
+        "a": 27,
+        "b": 27,
+        "stage": "camera_time",
+        "changes": [
+          {
+            "stage": "camera_time",
+            "camera": "camera_front_wide_120fov",
+            "age_us": [
+              0,
+              100000
+            ],
+            "delta_us": 100000
+          }
+        ]
+      },
+      "changed_steps": 1,
+      "audit": "REVIEW",
+      "unobserved": [
+        "camera_bytes/camera_front_wide_120fov"
+      ]
+    },
+    {
+      "case": "duplicate_content",
+      "expected": "camera_bytes",
+      "first": {
+        "index": 26,
+        "elapsed_us": 3000000,
+        "a": 27,
+        "b": 27,
+        "stage": "camera_bytes",
+        "changes": [
+          {
+            "stage": "camera_bytes",
+            "camera": "camera_front_wide_120fov",
+            "sha256": [
+              "fa497b893eb37b16f7a577e2db2bd1432adc2f43475a6693474b6044e5c5a1f5",
+              "9b0b482f47dc863714fa3403e4ede243a0b01c166a74cd645cdbe7aebf0e7a08"
+            ]
+          }
+        ]
+      },
+      "changed_steps": 1,
+      "audit": "REVIEW",
+      "unobserved": []
+    },
+    {
+      "case": "no_bytes",
+      "expected": null,
+      "first": null,
+      "changed_steps": 0,
+      "audit": "PASS",
+      "unobserved": [
+        "camera_bytes/camera_front_wide_120fov"
+      ]
+    },
+    {
+      "case": "candidate_permutation",
+      "expected": null,
+      "first": null,
+      "changed_steps": 0,
+      "audit": "PASS",
+      "unobserved": []
+    },
+    {
+      "case": "full_quaternion_negation",
+      "expected": null,
+      "first": null,
+      "changed_steps": 0,
+      "audit": "PASS",
+      "unobserved": []
+    },
+    {
+      "case": "unused_candidate_change",
+      "expected": "candidate_set",
+      "first": {
+        "index": 26,
+        "elapsed_us": 3000000,
+        "a": 27,
+        "b": 27,
+        "stage": "candidate_set",
+        "changes": [
+          {
+            "stage": "candidate_set",
+            "same": false,
+            "map_a_to_b": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "unmatched": 1,
+            "witness_a": 1,
+            "witness_b": 1,
+            "max_pair": {
+              "pos_mm": 499.99999999999983,
+              "angle_deg": 0.0,
+              "point": 64,
+              "angle_point": 0
+            }
+          }
+        ]
+      },
+      "changed_steps": 1,
+      "audit": "PASS",
+      "unobserved": []
+    },
+    {
+      "case": "reference_shift",
+      "expected": "controller_reference",
+      "first": {
+        "index": 26,
+        "elapsed_us": 3000000,
+        "a": 27,
+        "b": 27,
+        "stage": "controller_reference",
+        "changes": [
+          {
+            "stage": "controller_reference",
+            "pos_mm": 100.00000149011612,
+            "angle_deg": 0.0,
+            "point": 10,
+            "angle_point": 0
+          }
+        ]
+      },
+      "changed_steps": 1,
+      "audit": "REVIEW",
+      "unobserved": []
+    },
+    {
+      "case": "controller_response_shift",
+      "expected": "controller_feedback",
+      "first": {
+        "index": 26,
+        "elapsed_us": 3000000,
+        "a": 27,
+        "b": 27,
+        "stage": "controller_feedback",
+        "changes": [
+          {
+            "stage": "controller_feedback",
+            "pos_mm": 50.00000074505806,
+            "angle_deg": 0.0
+          }
+        ]
+      },
+      "changed_steps": 1,
+      "audit": "PASS",
+      "unobserved": []
+    },
+    {
+      "case": "driver_change",
+      "expected": "driver_output",
+      "first": {
+        "index": 26,
+        "elapsed_us": 3000000,
+        "a": 27,
+        "b": 27,
+        "stage": "driver_output",
+        "changes": [
+          {
+            "stage": "driver_output",
+            "pos_mm": 1552.9676508826979,
+            "angle_deg": 0.21513706654830034,
+            "point": 64,
+            "angle_point": 64,
+            "subtype": "same_set_different_return",
+            "match_a": 5,
+            "match_b": 0
+          },
+          {
+            "stage": "controller_reference",
+            "pos_mm": 1552.9932834288206,
+            "angle_deg": 0.2151371740652143,
+            "point": 64,
+            "angle_point": 64
+          }
+        ]
+      },
+      "changed_steps": 1,
+      "audit": "PASS",
+      "unobserved": []
+    }
+  ]
+}
