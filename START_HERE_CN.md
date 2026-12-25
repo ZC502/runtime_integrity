@@ -8,6 +8,6 @@
 2. [测试口径与原始回放来源](adapters/alpasim/docs/VERIFICATION_CN.md)
 3. [原始回放的单次检查](adapters/alpasim/examples/official_single/report.html)
 4. [可重跑的合成双回放样例](adapters/alpasim/examples/demo/)
-5. [英文讨论帖草稿，未发布](adapters/alpasim/docs/DISCUSSION_DRAFT.md)
+
 
 本包保留原 ROS 工程。AlpaSim 适配器位于 adapters/alpasim，和 ROS、PX4、GPU 环境无关。使用时按原目录结构解压。在 Windows 中也可以进入 adapters/alpasim 后双击 OPEN_REPORT.cmd，仅打开静态 HTML。
