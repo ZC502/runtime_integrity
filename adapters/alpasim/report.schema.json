@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:runtime-integrity:alpasim:report:1.0",
+  "title": "runtime_integrity offline ASL report v1.0",
+  "type":"object",
+  "required":["schema","version","mode","status","exit_code","scope","audits","diff","limitations","limits","required_missing"],
+  "properties":{
+    "schema":{"const":"ri.alpasim/1.0"},
+    "version":{"type":"string"},
+    "mode":{"enum":["audit","diff"]},
+    "status":{"$ref":"#/$defs/status"},
+    "exit_code":{"enum":[0,1,3,4,5]},
+    "scope":{"const":"recorded_fields_only"},
+    "limits":{"type":"object","required":["pos_mm","angle_deg","clock_us","min_span_s","tracking_mm"]},
+    "required_missing":{"type":"array","items":{"type":"string"}},
+    "limitations":{"type":"array","items":{"type":"string"}},
+    "audits":{"type":"object","required":["A"],"properties":{"A":{"$ref":"#/$defs/run"},"B":{"$ref":"#/$defs/run"}}}
+  },
+  "if":{"properties":{"mode":{"const":"diff"}}},
+  "then":{"properties":{"audits":{"required":["B"]},"diff":{"$ref":"#/$defs/comparison"}}},
+  "else":{"properties":{"diff":{"type":"null"}}},
+  "$defs":{
+    "status":{"enum":["PASS","REVIEW","FAIL","UNOBSERVABLE"]},
+    "record":{"type":"object","required":["index","byte_offset","byte_length"],"properties":{"index":{"type":"integer","minimum":0},"byte_offset":{"type":"integer","minimum":0},"byte_length":{"type":"integer","minimum":5}}},
+    "run":{"type":"object","required":["status","metadata","coverage","rows","trends","unobservable"],"properties":{
+      "status":{"$ref":"#/$defs/status"},
+      "metadata":{"type":"object","required":["sha256","descriptor_commit","decisions","config"],"properties":{"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"}}},
+      "rows":{"type":"array","minItems":1,"items":{"type":"object","required":["decision","time_us","target_us","elapsed_us","status","checks","records","camera"],
+        "properties":{"decision":{"type":"integer","minimum":1},"status":{"$ref":"#/$defs/status"},"time_us":{"type":"integer"},"target_us":{"type":"integer"},"elapsed_us":{"type":"integer"},
+        "checks":{"type":"object","required":["interval","ego","driver_samples","content","frame_time","transform","selection_time","tracking","driver_response"],
+          "additionalProperties":{"type":"object","required":["status","reason"],"properties":{"status":{"$ref":"#/$defs/status"}}},
+          "properties":{"content":{"type":"object","required":["status"],"properties":{"status":{"enum":["PASS","REVIEW","UNOBSERVABLE"]}}}}},
+        "records":{"type":"object","required":["driver_request"],"additionalProperties":{"$ref":"#/$defs/record"}}}}}
+    }},
+    "comparison":{"type":"object","required":["status","first","rows","coverage","aligned_count","comparable","reason"],
+      "properties":{"status":{"$ref":"#/$defs/status"},"comparable":{"type":"boolean"},
+      "first":{"oneOf":[{"type":"null"},{"type":"object","required":["elapsed_us","index","a","b","stage","changes"],"properties":{"index":{"type":"integer","minimum":0},"stage":{"type":"string"},"changes":{"type":"array","minItems":1}}}]},
+      "rows":{"type":"array","items":{"type":"object","required":["elapsed_us","a","b","changes","metrics","status","unobservable","compared"],"properties":{"status":{"$ref":"#/$defs/status"}}}}}}
+  }
+}
