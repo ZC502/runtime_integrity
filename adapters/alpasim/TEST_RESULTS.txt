@@ -1,0 +1,41 @@
+test_a_a (test_ri.Checks.test_a_a) ... ok
+test_calibration_reuse_guard (test_ri.Checks.test_calibration_reuse_guard) ... ok
+test_camera_gap (test_ri.Checks.test_camera_gap) ... ok
+test_candidate_only (test_ri.Checks.test_candidate_only) ... ok
+test_candidate_permutation (test_ri.Checks.test_candidate_permutation) ... ok
+test_change_inside_run (test_ri.Checks.test_change_inside_run) ... ok
+test_content_only (test_ri.Checks.test_content_only) ... ok
+test_control_new_legacy (test_ri.Checks.test_control_new_legacy) ... ok
+test_decision_gap_not_row_shift (test_ri.Checks.test_decision_gap_not_row_shift) ... ok
+test_delayed_plan (test_ri.Checks.test_delayed_plan) ... ok
+test_demo_exit (test_ri.Checks.test_demo_exit) ... ok
+test_empty_debug_is_unknown (test_ri.Checks.test_empty_debug_is_unknown) ... ok
+test_empty_return_missing_evidence (test_ri.Checks.test_empty_return_missing_evidence) ... ok
+test_equal_set_new_output (test_ri.Checks.test_equal_set_new_output) ... ok
+test_full_sign_flip_in_middle (test_ri.Checks.test_full_sign_flip_in_middle) ... ok
+test_full_sign_flip_reference_anchor (test_ri.Checks.test_full_sign_flip_reference_anchor) ... ok
+test_histories_and_trend (test_ri.Checks.test_histories_and_trend) ... ok
+test_no_config_degrades (test_ri.Checks.test_no_config_degrades) ... ok
+test_no_controller_return (test_ri.Checks.test_no_controller_return) ... ok
+test_no_raw_blob (test_ri.Checks.test_no_raw_blob) ... ok
+test_partial_sign_flip_real_rotation (test_ri.Checks.test_partial_sign_flip_real_rotation) ... ok
+test_phase_and_legitimate_reuse (test_ri.Checks.test_phase_and_legitimate_reuse) ... ok
+test_read_bad_config (test_ri.Checks.test_read_bad_config) ... ok
+test_reference_change (test_ri.Checks.test_reference_change) ... ok
+test_reference_only_camera (test_ri.Checks.test_reference_only_camera) ... ok
+test_report_bundle (test_ri.Checks.test_report_bundle) ... ok
+test_require_actual (test_ri.Checks.test_require_actual) ... ok
+test_require_missing_bytes (test_ri.Checks.test_require_missing_bytes) ... ok
+test_review_exit (test_ri.Checks.test_review_exit) ... ok
+test_shifted_epoch (test_ri.Checks.test_shifted_epoch) ... ok
+test_suppressed_stationary_repeat (test_ri.Checks.test_suppressed_stationary_repeat) ... ok
+test_timed_actuation_coverage (test_ri.Checks.test_timed_actuation_coverage) ... ok
+test_truncation (test_ri.Checks.test_truncation) ... ok
+test_unnamed_scene (test_ri.Checks.test_unnamed_scene) ... ok
+test_wrong_scene (test_ri.Checks.test_wrong_scene) ... ok
+test_integration (test_ri.Official.test_integration) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 6.174s
+
+OK
