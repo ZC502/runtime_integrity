@@ -1,0 +1,11 @@
+{
+  "planner_delay_us": 0,
+  "control_timestep_us": 100000,
+  "cameras": [
+    {
+      "logical_id": "front",
+      "frame_interval_us": 100000,
+      "phase_us": 0
+    }
+  ]
+}
